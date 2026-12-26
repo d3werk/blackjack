@@ -1,0 +1,82 @@
+.bj {
+    --felt: var(--bj-felt, var(--bs-success, #12634d));
+    --accent: var(--bj-accent, var(--bs-warning, #f8cb67));
+    --radius: var(--bj-radius, var(--bs-border-radius-lg, .75rem));
+    --line: var(--bs-border-color, #d6dade);
+    --paper: var(--bs-body-bg, white);
+    --ink: var(--bs-body-color, #182820);
+    color: var(--ink);
+    container-type: inline-size;
+    scroll-margin-top: 6rem;
+}
+.bj .bj-head, .bj .bj-actions, .bj .bj-stats, .bj .bj-chips, .bj .bj-bets, .bj .bj-hands, .bj .bj-cards, .bj .bj-top li div {
+    display:flex; flex-wrap:wrap; align-items:center; gap:.625rem;
+}
+.bj .bj-head, .bj .bj-top li div {justify-content:space-between}
+.bj .bj-head {margin-block-end:1rem}
+.bj .bj-head h2, .bj .bj-top h3 {margin:0}
+.bj .bj-head small, .bj .bj-top>small, .bj .bj-zone small {
+    display:block; font-size:.75rem; letter-spacing:.09em; text-transform:uppercase; font-weight:650;
+}
+.bj .bj-wallet {text-align:end}
+.bj .bj-wallet strong {font-size:1.55rem}
+.bj .bj-layout {display:grid; grid-template-columns:minmax(0,1fr) minmax(15rem,26%); gap:1.25rem; align-items:start}
+.bj .bj-panel {padding:1.25rem; border:1px solid var(--line); background:var(--paper); border-radius:var(--radius)}
+.bj .bj-panel label {display:block; margin-block:1rem}
+.bj .form-control {margin-top:.25rem}
+.bj .bj-top ol {padding-left:1.6rem; margin:0}
+.bj .bj-top li {padding-block:.8rem; border-bottom:1px solid var(--line)}
+.bj .bj-top li:last-child {border:0}
+.bj .bj-top li::marker {font-weight:700}
+.bj .bj-top li small {font-size:.8rem; color:var(--bs-secondary-color,inherit)}
+.bj .bj-felt {
+    border-radius:var(--radius); padding:clamp(.65rem,2cqw,1.5rem); color:white;
+    background:radial-gradient(ellipse at 50% 30%,#0002,#0008),linear-gradient(#0005,#0005),var(--felt);
+    box-shadow:inset 0 0 0 1px #0005,inset 0 0 0 5px #0002,inset 0 0 0 6px #ffffff42;
+    text-align:center;
+}
+.bj .bj-zone {flex:1 1 12rem; min-width:0; padding:.55rem; border:1px solid transparent; border-radius:var(--radius)}
+.bj .bj-current {border-color:var(--accent); background:#0002}
+.bj .bj-message {border-block:1px solid #fff4; margin:.6rem auto; padding:.8rem .25rem; max-width:32rem}
+.bj .bj-message strong {font-size:clamp(1.05rem,3cqw,1.45rem); display:block}
+.bj .bj-cards {justify-content:center; padding:.6rem 0; gap:.4rem}
+.bj .bj-card, .bj .bj-slot {
+    width:clamp(3.2rem,8cqw,4.7rem); aspect-ratio:5/7; display:grid;
+    border-radius:.4rem; line-height:1; font-variant-numeric:lining-nums;
+}
+.bj .bj-slot {border:1px dashed #fff8; margin:auto; place-items:center; font-size:2rem; color:#fffa}
+.bj .bj-card {
+    padding:.3rem; background:#fffef9; color:#162131; box-shadow:0 .2rem .4rem #0004;
+    font:700 clamp(1rem,2cqw,1.3rem)/1 Georgia,serif; text-align:left;
+}
+.bj .bj-card span {text-align:center; font-size:1.65em}
+.bj .bj-card b:last-child {transform:rotate(180deg)}
+.bj .bj-red {color:#b52138}
+.bj .bj-back {
+    place-items:center; border:.2rem solid white; color:white; font-size:1.8rem;
+    background:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 5px),linear-gradient(#0004,#0004),var(--bs-primary,#214769);
+}
+.bj .bj-bets {width:100%; align-items:end}
+.bj .bj-bets label {width:8rem}
+.bj .bj-chips[hidden] {display:none}
+.bj .bj-chip {
+    background:var(--bs-primary,#153a51); color:white; border:3px dashed #fff9; border-radius:50%;
+    width:3.25rem; height:3.25rem; font-size:.88rem; font-weight:700; padding:0;
+    box-shadow:inset 0 0 0 1.6rem #0006,0 2px 0 #0003; cursor:pointer;
+}
+.bj .bj-chip:nth-child(2) {background:var(--bs-danger,#a9303d)}
+.bj .bj-chip:nth-child(3) {background:var(--felt)}
+.bj .bj-chip:nth-child(4) {background:var(--bs-dark,#202332)}
+.bj .bj-chip:hover {transform:translateY(-2px)}
+.bj .bj-actions {margin-block:1rem}
+.bj[aria-busy] .bj-actions {opacity:.65; pointer-events:none}
+.bj .bj-stats {font-size:.875rem; gap:1rem; padding-block:.8rem; border-block:1px solid var(--line)}
+.bj details {margin-top:1rem}
+.bj summary {cursor:pointer; font-weight:600; padding-block:.5rem}
+.bj .bj-rules p {margin-block:.75rem}
+@container (max-width: 48rem) {
+    .bj .bj-layout {grid-template-columns:minmax(0,1fr)}
+    .bj .bj-actions>.btn {flex:1 1 8rem}
+    .bj .bj-panel {padding:1rem}
+    .bj .bj-chips {gap:.4rem}
+}

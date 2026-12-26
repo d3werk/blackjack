@@ -1,0 +1,23 @@
+{
+  "name": "d3werk/blackjack",
+  "description": "Blackjack für das AHD Sitepackage mit TYPO3 Frontend-Benutzern",
+  "type": "typo3-cms-extension",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "^8.2",
+    "ext-mbstring": "*",
+    "ext-filter": "*",
+    "typo3/cms-core": "^14.3",
+    "typo3/cms-frontend": "^14.3",
+    "typo3/cms-extbase": "^14.3",
+    "typo3/cms-fluid": "^14.3",
+    "typo3/cms-felogin": "^14.3",
+    "bk2k/bootstrap-package": "^16.0",
+    "d3werk/ahd": "^1.0",
+    "doctrine/dbal": "^4.0",
+    "symfony/mime": "^7.0 || ^8.0"
+  },
+  "autoload": {"psr-4": {"D3werk\\Blackjack\\": "Classes/"}},
+  "extra": {"typo3/cms": {"extension-key": "blackjack"}}
+}

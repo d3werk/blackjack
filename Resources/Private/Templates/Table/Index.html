@@ -1,0 +1,143 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="ahd-blackjack" href="EXT:blackjack/Resources/Public/Css/table.css" />
+<f:asset.script identifier="ahd-blackjack" src="EXT:blackjack/Resources/Public/JavaScript/table.js" defer="true" />
+<section class="bj" id="spiel" aria-label="Blackjack">
+    <f:if condition="{setupError}">
+        <f:then><p class="alert alert-warning">Blackjack ist noch nicht eingerichtet. Bitte Benutzerordner, Gruppe und Absender prüfen.</p></f:then>
+        <f:else>
+            <header class="bj-head">
+                <div><small>♠ &nbsp; 6 Decks · Bank steht auf 17</small><h2>Blackjack</h2></div>
+                <f:if condition="{game}">
+                    <div class="bj-wallet"><small>{name} · Guthaben</small><strong>{game.bank} Chips</strong></div>
+                </f:if>
+            </header>
+            <f:if condition="{error}"><p role="alert" class="alert alert-danger">{error}</p></f:if>
+            <f:if condition="{notice}"><p role="status" class="alert alert-info">{notice}</p></f:if>
+            <div class="bj-layout">
+                <div>
+                    <f:if condition="{loggedIn}">
+                        <f:then>
+                            <f:if condition="{allowed}">
+                                <f:then>
+                                    <f:if condition="{game}">
+                                        <f:then><f:render section="Game" arguments="{_all}" /></f:then>
+                                        <f:else>
+                                            <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel" class="bj-panel">
+                                                <h3>Dein Spielername</h3>
+                                                <p>Dieser Name erscheint öffentlich in der Top 10. Wähle ein Pseudonym ohne persönliche Daten.</p>
+                                                <label>3–12 Zeichen aus A–Z, a–z, 0–9, _ oder -
+                                                    <input class="form-control" name="alias" required="required" minlength="3" maxlength="12" autocomplete="nickname">
+                                                </label>
+                                                <button class="btn btn-primary" name="bjAction" value="profile">Spielprofil anlegen</button>
+                                            </f:form>
+                                        </f:else>
+                                    </f:if>
+                                </f:then>
+                                <f:else><p class="alert alert-warning">Dein Konto hat keinen Zugang zum Spieltisch.</p></f:else>
+                            </f:if>
+                        </f:then>
+                        <f:else><f:render section="Registration" arguments="{_all}" /></f:else>
+                    </f:if>
+                    <details class="bj-rules">
+                        <summary>Spielregeln und Tastenkürzel</summary>
+                        <p>Erreiche mehr Punkte als die Bank, ohne 21 zu überschreiten. Bildkarten zählen 10, Asse 1 oder 11. Die Bank zieht bis 17 und bleibt auch bei einer weichen 17 stehen.</p>
+                        <p>Start mit 1.000 Spielchips ohne Geldwert. Einsätze in Fünferschritten bis 1.000.000. Gewinn 1:1, Blackjack 3:2, Gleichstand gibt den Einsatz zurück. Bruchteile werden abgerundet. Obergrenze des Guthabens ist eine Milliarde.</p>
+                        <p>Verdoppeln gibt genau eine Karte. Zwei gleichwertige Karten kannst du bis zu vier Händen teilen. Geteilte Asse erhalten je eine Karte. Eine 21 nach Split gilt als normaler Gewinn. Aufgabe gibt die Hälfte des ersten Einsatzes zurück.</p>
+                        <p>Zeigt die Bank ein Ass, kannst du bei genügend Chips bis zur Hälfte des Einsatzes versichern. Hat die Bank Blackjack, gewinnt die Versicherung 2:1. Ihre Abrechnung ist in der Rundenbilanz enthalten.</p>
+                        <p>H zieht eine Karte, S hält, D verdoppelt, P teilt. Die Statistik zählt einzelne Hände. Ein Neustart löscht deine Serie, dein bisheriger Rekord bleibt erhalten.</p>
+                    </details>
+                </div>
+                <aside class="bj-panel bj-top">
+                    <small>Persönliche Bestleistungen</small><h3>Top 10</h3>
+                    <f:if condition="{leaders}">
+                        <f:then><ol>
+                            <f:for each="{leaders}" as="entry">
+                                <li><div><b>{entry.nickname}</b><strong>{entry.best}</strong></div>
+                                    <small>{entry.hands} Hände · {entry.date}</small></li>
+                            </f:for>
+                        </ol></f:then>
+                        <f:else><p>Nach der ersten abgerechneten Runde mit Guthaben erscheint hier der erste Rekord.</p></f:else>
+                    </f:if>
+                </aside>
+            </div>
+        </f:else>
+    </f:if>
+</section>
+<f:section name="Registration">
+    <div class="bj-panel">
+        <h3>Neu am Tisch?</h3>
+        <p>Du hast schon ein Konto? Nutze die Anmeldung auf dieser Seite. Neue Spieler starten mit 1.000 Spielchips.</p>
+        <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel">
+            <label>1. E-Mail-Adresse
+                <input class="form-control" name="email" type="email" autocomplete="email" required="required" maxlength="80" value="{email}">
+            </label>
+            <button class="btn btn-primary" name="bjAction" value="send">Code anfordern</button>
+        </f:form>
+        <details open="open">
+            <summary>2. Code eingeben und Passwort festlegen</summary>
+            <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel">
+                <label>E-Mail-Adresse<input class="form-control" name="email" type="email" autocomplete="username" required="required" maxlength="80" value="{email}"></label>
+                <label>Bestätigungscode<input class="form-control" name="code" autocomplete="one-time-code" required="required" maxlength="12" minlength="12"></label>
+                <label>Passwort (mindestens 15 Zeichen, maximal 72 Byte)<input class="form-control" name="password" type="password" minlength="15" maxlength="72" autocomplete="new-password" required="required"></label>
+                <label>Passwort wiederholen<input class="form-control" name="repeat" type="password" minlength="15" maxlength="72" autocomplete="new-password" required="required"></label>
+                <button class="btn btn-primary" name="bjAction" value="register">Konto erstellen</button>
+            </f:form>
+        </details>
+    </div>
+</f:section>
+<f:section name="Cards">
+    <div class="bj-cards">
+        <f:for each="{hand.cards}" as="card">
+            <span class="bj-card {f:if(condition: card.red, then:'bj-red')}"><b>{card.rank}</b><span>{card.suit}</span><b aria-hidden="true">{card.rank}</b></span>
+        </f:for>
+        <f:if condition="{hidden}"><span class="bj-card bj-back" aria-label="Verdeckte Karte">♠</span></f:if>
+        <f:if condition="!{hand.cards}"><span class="bj-slot" aria-hidden="true">♤</span></f:if>
+    </div>
+</f:section>
+<f:section name="Game">
+    <div class="bj-felt">
+        <div class="bj-zone"><small>Bank · {game.dealer.value}</small>
+            <f:render section="Cards" arguments="{hand:game.dealer, hidden:game.hidden}" />
+        </div>
+        <div class="bj-message" role="status" tabindex="-1">
+            <strong>{game.message}</strong>
+            <small>Gesetzt {game.stake} · Versicherung {game.insurance}</small>
+        </div>
+        <div class="bj-hands">
+            <f:for each="{game.hands}" as="hand" iteration="i">
+                <div class="bj-zone {f:if(condition: hand.current, then:'bj-current')}">
+                    <small>Hand {i.cycle} · {hand.value} Punkte · {hand.bet} Chips</small>
+                    <f:render section="Cards" arguments="{hand:hand}" />
+                    <b>{hand.result}</b>
+                </div>
+            </f:for>
+            <f:if condition="!{game.hands}"><div class="bj-zone"><small>Deine Hand</small><div class="bj-slot">♤</div></div></f:if>
+        </div>
+    </div>
+    <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel" class="bj-actions">
+        <input type="hidden" name="revision" value="{revision}">
+        <f:if condition="{game.moves.deal}">
+            <div class="bj-bets">
+                <label>Einsatz<input class="form-control" name="bet" type="number" step="5" min="5" max="{game.limit}" value="5" required="required"></label>
+                <div class="bj-chips" hidden="hidden">
+                    <f:for each="{chips}" as="chip"><button type="button" class="bj-chip" data-chip="{chip}">+{chip}</button></f:for>
+                    <button class="btn btn-link" type="button" data-clear="1">Löschen</button>
+                </div>
+            </div>
+            <button class="btn btn-primary" name="bjAction" value="deal">Austeilen</button>
+        </f:if>
+        <f:if condition="{game.moves.hit}"><button class="btn btn-primary" name="bjAction" value="hit">Karte (H)</button></f:if>
+        <f:if condition="{game.moves.stand}"><button class="btn btn-outline-primary" name="bjAction" value="stand">Halten (S)</button></f:if>
+        <f:if condition="{game.moves.double}"><button class="btn btn-outline-primary" name="bjAction" value="double">Verdoppeln (D)</button></f:if>
+        <f:if condition="{game.moves.split}"><button class="btn btn-outline-primary" name="bjAction" value="split">Teilen (P)</button></f:if>
+        <f:if condition="{game.moves.surrender}"><button class="btn btn-outline-secondary" name="bjAction" value="surrender">Aufgeben</button></f:if>
+        <f:if condition="{game.moves.insure}">
+            <button class="btn btn-primary" name="bjAction" value="insure">Versichern</button>
+            <button class="btn btn-outline-primary" name="bjAction" value="decline">Ablehnen</button>
+        </f:if>
+        <f:if condition="{game.moves.next}"><button class="btn btn-primary" name="bjAction" value="next">Nächste Runde</button></f:if>
+        <f:if condition="{game.moves.reset}"><button class="btn btn-outline-secondary" name="bjAction" value="reset" formnovalidate="formnovalidate">Serie neu starten</button></f:if>
+    </f:form>
+    <div class="bj-stats"><span>Siege <b>{game.win}</b></span><span>Niederlagen <b>{game.loss}</b></span><span>Remis <b>{game.push}</b></span><span>Blackjacks <b>{game.blackjacks}</b></span></div>
+</f:section>
+</html>

@@ -1,0 +1,9 @@
+# In bestehende Site-Einstellungen übernehmen. UIDs und Mailadresse ersetzen.
+blackjack:
+  storagePid: 42
+  groupUid: 7
+  sender: 'spiele@example.org'
+felogin:
+  pid: '42'
+  showForgotPassword: true
+  showLogoutFormAfterLogin: true

@@ -1,0 +1,19 @@
+categories:
+  Blackjack:
+    label: 'Blackjack'
+settings:
+  blackjack.storagePid:
+    label: 'UID des Benutzerordners'
+    category: Blackjack
+    type: int
+    default: 0
+  blackjack.groupUid:
+    label: 'UID der Spielergruppe'
+    category: Blackjack
+    type: int
+    default: 0
+  blackjack.sender:
+    label: 'Absenderadresse für Bestätigungscodes'
+    category: Blackjack
+    type: string
+    default: ''
