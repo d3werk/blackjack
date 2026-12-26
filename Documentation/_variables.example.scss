@@ -1,0 +1,12 @@
+// Optional im AHD-Theme. Vorhandene Farbdefinitionen beibehalten.
+$primary: #eb3e4a !default;
+$success: #12634d !default;
+$warning: #f3cb73 !default;
+$border-radius-lg: .75rem !default;
+
+// Nur für den Spieltisch. Ohne diese Definitionen gelten die Bootstrap-Werte.
+:root {
+    --bj-felt: #{$success};
+    --bj-accent: #{$warning};
+    --bj-radius: #{$border-radius-lg};
+}

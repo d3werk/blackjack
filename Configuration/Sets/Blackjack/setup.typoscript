@@ -1,0 +1,8 @@
+plugin.tx_blackjack_table {
+    view.templateRootPaths.10 = EXT:blackjack/Resources/Private/Templates/
+    settings {
+        storagePid = {$blackjack.storagePid}
+        groupUid = {$blackjack.groupUid}
+        sender = {$blackjack.sender}
+    }
+}

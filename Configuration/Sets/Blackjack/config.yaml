@@ -1,0 +1,5 @@
+name: d3werk/blackjack
+label: 'AHD – Blackjack'
+dependencies:
+  - d3werk/ahd
+  - typo3/felogin
