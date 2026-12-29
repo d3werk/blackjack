@@ -3,17 +3,28 @@ categories:
     label: 'Blackjack'
 settings:
   blackjack.storagePid:
-    label: 'UID des Benutzerordners'
+    label: 'Ordner für Spielerkonten'
+    description: 'Den Ordner mit den Website-Benutzern und der Spielergruppe auswählen. Im Frontend-Login denselben Ordner verwenden.'
     category: Blackjack
-    type: int
+    type: page
     default: 0
   blackjack.groupUid:
     label: 'UID der Spielergruppe'
+    description: 'UID einer aktiven Website-Benutzergruppe im gewählten Ordner. Ausschließlich für Blackjack verwenden.'
     category: Blackjack
     type: int
+    options:
+      min: 0
+    default: 0
+  blackjack.loginPid:
+    label: 'Seite mit Frontend-Login (optional)'
+    description: 'Für eine separate Anmeldeseite auswählen. Bei 0 das Login-Element direkt über dem Spieltisch einfügen.'
+    category: Blackjack
+    type: page
     default: 0
   blackjack.sender:
-    label: 'Absenderadresse für Bestätigungscodes'
+    label: 'Selbstregistrierung per E-Mail aktivieren'
+    description: 'Freigegebene Absenderadresse eintragen. Neue Konten erhalten die Spielergruppe. Leer lassen, um nur vorhandene Konten zuzulassen.'
     category: Blackjack
     type: string
     default: ''

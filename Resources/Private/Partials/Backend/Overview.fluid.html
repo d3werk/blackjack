@@ -1,0 +1,82 @@
+<h2>Übersicht</h2>
+<p>Benutzerordner #{setup.storagePid} · Gruppe #{setup.groupUid} · Alle aufgezeichneten Runden ohne Gastspiele</p>
+
+<div class="row mb-3">
+    <div class="col-md-4 mb-2">
+        <div class="card card-info h-100">
+            <div class="card-header">
+                <div class="card-header-body">
+                    <h3 class="card-title">{overview.users} {f:if(condition: '{overview.users} == 1', then: 'Spielerkonto', else: 'Spielerkonten')}</h3>
+                    <p class="card-subtitle">{overview.logins} mit Anmeldung · {overview.profiles} mit Profil · {overview.players} mit Spielrunden</p>
+                </div>
+            </div>
+            <div class="card-footer"><a class="btn btn-default" href="{urls.users}">Konten ansehen</a></div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card card-primary h-100">
+            <div class="card-header">
+                <div class="card-header-body">
+                    <h3 class="card-title">{overview.rounds} Spielrunden</h3>
+                    <p class="card-subtitle">{overview.hands} Hände · {overview.blackjacks} {f:if(condition: '{overview.blackjacks} == 1', then: 'Blackjack', else: 'Blackjacks')}</p>
+                </div>
+            </div>
+            <div class="card-footer"><a class="btn btn-default" href="{urls.rounds}">Runden auswerten</a></div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card card-success h-100">
+            <div class="card-header">
+                <div class="card-header-body">
+                    <h3 class="card-title">
+                        <f:if condition="{overview.hands}">
+                            <f:then>{overview.winRate -> f:format.number(decimals: 1, decimalSeparator: ',')} %</f:then>
+                            <f:else>–</f:else>
+                        </f:if>
+                        Gewinnquote
+                    </h3>
+                    <p class="card-subtitle">Anteil gewonnener Hände an allen gespielten Händen</p>
+                </div>
+            </div>
+            <div class="card-footer"><a class="btn btn-default" href="{urls.rankings}">Zu den Ranglisten</a></div>
+        </div>
+    </div>
+</div>
+
+<f:if condition="{overview.hands}">
+    <h3>Ergebnisse der Spieler</h3>
+    <div class="table-fit">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Gewonnen</th><th scope="col">Verloren</th><th scope="col">Unentschieden</th>
+                    <th scope="col">Einsatz in Chips</th><th scope="col">Saldo in Chips</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        {overview.wins}
+                        <meter class="w-100" aria-label="Gewonnene Hände" value="{overview.wins}" max="{overview.hands}"></meter>
+                    </td>
+                    <td>
+                        {overview.losses}
+                        <meter class="w-100" aria-label="Verlorene Hände" value="{overview.losses}" max="{overview.hands}"></meter>
+                    </td>
+                    <td>
+                        {overview.pushes}
+                        <meter class="w-100" aria-label="Unentschiedene Hände" value="{overview.pushes}" max="{overview.hands}"></meter>
+                    </td>
+                    <td>{overview.stake -> f:format.number(decimals: 0, thousandsSeparator: '.')}</td>
+                    <td><f:if condition="{overview.net} > 0">+</f:if>{overview.net -> f:format.number(decimals: 0, thousandsSeparator: '.')}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</f:if>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+    <h3>Letzte Spielrunden</h3>
+    <a class="btn btn-default" href="{urls.rounds}">Alle Spielrunden</a>
+</div>
+<f:render partial="Backend/Rounds" arguments="{rows: recent}" />

@@ -1,0 +1,30 @@
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <sheetTitle>Spieltisch</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.demoOnly>
+                        <label>Immer als Gasttisch anzeigen</label>
+                        <description>Alle Besucher spielen ohne Profil und Wertung. Ohne gültigen Benutzerordner und Gruppe startet der Tisch automatisch in diesem Modus. Konten unter Site → Blackjack einrichten.</description>
+                        <config>
+                            <type>check</type>
+                            <renderType>checkboxToggle</renderType>
+                            <default>0</default>
+                        </config>
+                    </settings.demoOnly>
+                    <settings.hideRankings>
+                        <label>Ranglisten am Tisch ausblenden</label>
+                        <description>Für schmale Spalten oder wenn das eigenständige Inhaltselement „Blackjack – Ranglisten“ verwendet wird. Ergebnisse werden weiterhin gewertet.</description>
+                        <config>
+                            <type>check</type>
+                            <renderType>checkboxToggle</renderType>
+                            <default>0</default>
+                        </config>
+                    </settings.hideRankings>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

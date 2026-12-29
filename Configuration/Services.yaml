@@ -8,3 +8,5 @@ services:
     exclude: '../Classes/Domain/*'
   D3werk\Blackjack\Controller\TableController:
     public: true
+  D3werk\Blackjack\Controller\RankingController:
+    public: true

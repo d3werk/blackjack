@@ -1,0 +1,35 @@
+<h2>Öffentliche Ranglisten</h2>
+<p>Die zehn besten aktiven Mitglieder je Kategorie, wie im Frontend. Nur Werte über null zählen.
+    Frühere Guthabenrekorde bleiben erhalten. Siege und Blackjacks zählen ab Beginn der Rundenaufzeichnung.</p>
+<div class="row">
+    <f:for each="{rankings}" as="rows" key="metric">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    <div class="card-header-body">
+                        <h3 class="card-title">
+                            <f:switch expression="{metric}">
+                                <f:case value="best">Höchstes Guthaben in Chips</f:case>
+                                <f:case value="wins">Gewonnene Hände</f:case>
+                                <f:case value="blackjacks">Gewonnene Blackjacks</f:case>
+                            </f:switch>
+                        </h3>
+                    </div>
+                </div>
+                <f:if condition="{rows}">
+                    <f:then>
+                        <ol class="list-group list-group-flush">
+                            <f:for each="{rows}" as="entry">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>{entry.rank}. {entry.nickname}</span>
+                                    <strong>{entry.score -> f:format.number(decimals: 0, thousandsSeparator: '.')}</strong>
+                                </li>
+                            </f:for>
+                        </ol>
+                    </f:then>
+                    <f:else><div class="card-body">Noch keine Platzierungen</div></f:else>
+                </f:if>
+            </div>
+        </div>
+    </f:for>
+</div>

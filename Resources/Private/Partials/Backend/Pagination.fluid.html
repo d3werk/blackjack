@@ -1,0 +1,12 @@
+<f:if condition="{list.pages} > 1">
+    <form method="post" action="{url}" class="d-flex align-items-center gap-2 justify-content-center mt-3">
+        <input type="hidden" name="search" value="{search}">
+        <f:if condition="{list.previous}">
+            <button type="submit" class="btn btn-default" name="page" value="{list.previous}">Zurück</button>
+        </f:if>
+        <span>Seite {list.page} von {list.pages}</span>
+        <f:if condition="{list.next}">
+            <button type="submit" class="btn btn-default" name="page" value="{list.next}">Weiter</button>
+        </f:if>
+    </form>
+</f:if>

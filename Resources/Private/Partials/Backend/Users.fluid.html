@@ -1,0 +1,79 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h2>Spielerkonten</h2>
+    <a class="btn btn-default" href="{recordsUrl}">Benutzerordner #{setup.storagePid} öffnen</a>
+</div>
+<p>Alle direkt zugeordneten Website-Benutzer der Gruppe #{setup.groupUid}, auch ohne Spielprofil.
+    Die letzte Anmeldung bezieht sich auf die Website und zeigt keine laufende Sitzung an.</p>
+
+<form method="post" action="{urls.users}" role="search" class="mb-3">
+    <label class="form-label" for="bj-search">Benutzername, E-Mail oder Spielname</label>
+    <div class="input-group">
+        <input id="bj-search" class="form-control" type="search" name="search" maxlength="100" value="{search}">
+        <button class="btn btn-primary" type="submit">Suchen</button>
+        <f:if condition="{search}"><a class="btn btn-default" href="{urls.users}">Zurücksetzen</a></f:if>
+    </div>
+</form>
+
+<f:if condition="{list.rows}">
+    <f:then>
+        <p>{list.total} Konten · Neueste zuerst</p>
+        <div class="table-fit">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Konto</th><th scope="col">Status</th>
+                        <th scope="col">Registriert</th><th scope="col">Letzte Anmeldung</th>
+                        <th scope="col">Spielname</th><th scope="col">Zuletzt gespielt</th>
+                        <th scope="col">Runden</th><th scope="col">Rekord</th><th scope="col">Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{list.rows}" as="user">
+                        <tr>
+                            <th scope="row">
+                                {user.username} <small>#{user.uid}</small>
+                                <f:if condition="{user.email} && {user.email} != {user.username}"><br><small>{user.email}</small></f:if>
+                            </th>
+                            <td>
+                                <f:if condition="{user.active}">
+                                    <f:then><span class="badge badge-success">Aktiv</span></f:then>
+                                    <f:else><span class="badge badge-warning">Inaktiv</span></f:else>
+                                </f:if>
+                            </td>
+                            <td><f:if condition="{user.crdate}" then="{user.crdate -> f:format.date(format: 'd.m.Y H:i')}" else="–" /></td>
+                            <td><f:if condition="{user.lastlogin}" then="{user.lastlogin -> f:format.date(format: 'd.m.Y H:i')}" else="Noch nie" /></td>
+                            <td>{f:if(condition: user.nickname, then: user.nickname, else: 'Ohne Profil')}</td>
+                            <td><f:if condition="{user.lastPlayed}" then="{user.lastPlayed -> f:format.date(format: 'd.m.Y H:i')}" else="–" /></td>
+                            <td>
+                                <f:if condition="{user.rounds}">
+                                    <f:then>
+                                        <details>
+                                            <summary>{user.rounds}</summary>
+                                            <div class="nowrap">
+                                                Siege {user.wins}<br>
+                                                Niederlagen {user.losses}<br>
+                                                Unentschieden {user.pushes}<br>
+                                                Blackjacks {user.blackjacks}
+                                            </div>
+                                        </details>
+                                    </f:then>
+                                    <f:else>0</f:else>
+                                </f:if>
+                            </td>
+                            <td>{user.best}</td>
+                            <td><f:if condition="{user.net} > 0">+</f:if>{user.net}</td>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </div>
+        <p>Die Rundenzahl aufklappen, um die Ergebnisse pro Hand zu sehen. Inaktive Konten sind gesperrt oder außerhalb ihrer Gültigkeitsdauer.</p>
+        <f:render partial="Backend/Pagination" arguments="{list: list, search: search, url: urls.users}" />
+    </f:then>
+    <f:else>
+        <f:if condition="{search}">
+            <f:then><p class="alert alert-info">Keine Konten gefunden. Prüfe den Suchbegriff oder setze die Suche zurück.</p></f:then>
+            <f:else><p class="alert alert-info">In diesem Ordner gibt es noch keine Mitglieder der ausgewählten Gruppe.</p></f:else>
+        </f:if>
+    </f:else>
+</f:if>
