@@ -26,13 +26,6 @@ final class Registration
         $this->db = $pool->getConnectionForTable('fe_users');
     }
 
-    public function configured(int $pid, int $group, string $sender): bool
-    {
-        return $pid > 0 && $group > 0 && filter_var($sender,FILTER_VALIDATE_EMAIL)
-            && $this->db->fetchOne('SELECT uid FROM pages WHERE uid=? AND doktype=254 AND deleted=0',[$pid])
-            && $this->db->fetchOne('SELECT uid FROM fe_groups WHERE uid=? AND pid=? AND deleted=0 AND hidden=0',[$group,$pid]);
-    }
-
     private function key(string $value): string
     {
         return hash_hmac('sha256',$value,$GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey']);

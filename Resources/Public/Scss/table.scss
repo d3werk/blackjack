@@ -1,0 +1,145 @@
+// Standalone entry for Bootstrap Package's SCSS parser. Inherit the active site theme.
+$bj-ink: #092432 !default;
+$bj-felt: #116047 !default;
+$bj-gold: #ffda84 !default;
+
+.bj {
+    --bj-paper: var(--bs-body-bg, #fff);
+    --bj-line: var(--bs-border-color, #dce3e5);
+    --bj-muted: var(--bs-secondary-color, #495860);
+    --bj-round: var(--bj-radius, var(--bs-border-radius-lg, .875rem));
+    --bj-gold: var(--bj-accent, #{$bj-gold});
+    --bj-gap: clamp(.85rem, 2cqw, 1.5rem);
+
+    container-type: inline-size;
+    color: var(--bs-body-color, #182f37);
+    scroll-margin-top: 6rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+
+    summary {
+        cursor: pointer;
+        font-weight: 650;
+        padding-block: .85rem;
+    }
+
+    :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .bj-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--bj-gap);
+        padding: var(--bj-gap);
+        margin-bottom: var(--bj-gap);
+        background:
+            repeating-linear-gradient(120deg, #ffffff06 0 2px, transparent 2px 7px),
+            linear-gradient(110deg, $bj-ink 30%, #13434b);
+        color: #fff;
+        border-radius: var(--bj-round);
+        border-bottom: .2rem solid var(--bj-gold);
+
+        h2 {
+            color: inherit;
+            font: bold clamp(1.75rem, 4.5cqw, 2.75rem)/1.08 Georgia, serif;
+            margin: .15rem 0 0;
+        }
+
+        .bj-kicker { color: var(--bj-gold); }
+    }
+
+    .bj-emblem {
+        width: clamp(2.75rem, 8cqw, 4.5rem);
+        color: var(--bj-gold);
+        flex: none;
+    }
+
+    .bj-wallet {
+        margin-inline-start: auto;
+        text-align: end;
+        font-size: .875rem;
+
+        strong {
+            display: block;
+            color: var(--bj-gold);
+            font-size: clamp(1.25rem, 2.5cqw, 1.85rem);
+            line-height: 1.25;
+        }
+
+        small { font-size: .7em; }
+    }
+
+    .bj-kicker {
+        display: block;
+        font-weight: 700;
+        font-size: .73rem;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        color: var(--bj-muted);
+    }
+
+    .bj-layout {
+        display: grid;
+        gap: var(--bj-gap);
+        align-items: start;
+        grid-template-columns: minmax(0, 1fr);
+
+        @container (min-width: 53rem) {
+            &:not(.bj-solo) { grid-template-columns: minmax(0, 1fr) minmax(18rem, 28%); }
+        }
+    }
+
+    .bj-info {
+        margin-block: .85rem;
+        color: var(--bj-muted);
+        font-size: .95rem;
+    }
+
+    .bj-panel {
+        padding: var(--bj-gap);
+        border: 1px solid var(--bj-line);
+        background: var(--bj-paper);
+        border-radius: var(--bj-round);
+        box-shadow: 0 .4rem 1rem #0924320a;
+
+        h3 { margin: .25rem 0 .85rem; }
+    }
+
+    .bj-account {
+        h4, details { border-top: 1px solid var(--bj-line); margin-top: 1.5rem; }
+        h4 { padding-top: 1.5rem; }
+        form { display: grid; gap: .75rem; justify-items: start; }
+        label { display: block; width: 100%; font-weight: 600; }
+        .form-control { margin-top: .25rem; }
+        small { color: var(--bj-muted); }
+    }
+
+    .bj-rules {
+        margin-top: 1rem;
+        border-block: 1px solid var(--bj-line);
+
+        h4 { font-size: 1rem; margin-block: .75rem .4rem; }
+        p { max-width: 72ch; }
+    }
+}
+
+@container (max-width: 35rem) {
+    .bj .bj-wallet {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .5rem;
+        text-align: start;
+        width: 100%;
+        border-top: 1px solid #fff3;
+        padding-top: .5rem;
+    }
+
+    .bj .bj-head .bj-kicker { font-size: .65rem; letter-spacing: .05em; }
+}
+
+@import "game";
+@import "rankings";

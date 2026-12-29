@@ -55,32 +55,45 @@ final class Players
             throw new DomainException($conflict);
         }
         $game = new Game($p['game_state']);
-        $game->play($move, preg_match('/^[0-9]{1,7}$/D',$bet) ? (int)$bet : 0);
-        $v = $game->view();
-        $changes = ['revision'=>(int)$revision+1, 'game_state'=>$game->save()];
-        if ($v['phase']==='done' && $v['bank'] > (int)$p['best']) {
-            $changes += ['best'=>$v['bank'], 'hands'=>$v['count'], 'achieved'=>time()];
+        $before = $game->view();
+        $game->play($move, preg_match('/^[0-9]{1,7}$/D', $bet) ? (int)$bet : 0);
+        $after = $game->view();
+        $changes = ['revision' => (int)$revision + 1, 'game_state' => $game->save()];
+        $round = null;
+        if ($after['phase'] === 'done') {
+            $now = time();
+            if ($after['bank'] > (int)$p['best']) {
+                $changes += ['best' => $after['bank'], 'hands' => $after['count'], 'achieved' => $now];
+            }
+            // Count only newly settled hands. Series counters can predate the upgrade or be reset.
+            $round = [
+                'player_id' => $uid,
+                'revision' => $changes['revision'],
+                'played_at' => $now,
+                'bank' => $after['bank'],
+                'stake' => $after['stake'],
+                'net' => $after['net'],
+                'wins' => $after['win'] - $before['win'],
+                'losses' => $after['loss'] - $before['loss'],
+                'pushes' => $after['push'] - $before['push'],
+                'blackjacks' => $after['blackjacks'] - $before['blackjacks'],
+            ];
+            $changes['last_played'] = $now;
+            $changes['total_rounds'] = (int)$p['total_rounds'] + 1;
+            foreach (['stake', 'net', 'wins', 'losses', 'pushes', 'blackjacks'] as $metric) {
+                $changes['total_' . $metric] = (int)$p['total_' . $metric] + $round[$metric];
+            }
         }
-        // Compare and swap: state, balance and high score share one write.
-        if ($this->db->update('tx_blackjack_player', $changes, ['player_id'=>$uid,'revision'=>(int)$revision]) !== 1) {
-            throw new DomainException($conflict);
-        }
-    }
 
-    public function leaders(int $pid, int $group): array
-    {
-        $rows = $this->db->fetchAllAssociative(
-            'SELECT p.nickname, p.best, p.hands, p.achieved FROM tx_blackjack_player p
-             INNER JOIN fe_users u ON u.uid=p.player_id
-             WHERE u.pid=? AND u.deleted=0 AND u.disable=0 AND u.starttime<=?
-             AND (u.endtime=0 OR u.endtime>?) AND p.best>0
-             AND (u.usergroup=? OR u.usergroup LIKE ? OR u.usergroup LIKE ? OR u.usergroup LIKE ?)
-             ORDER BY p.best DESC,p.achieved ASC,p.player_id ASC LIMIT 10',
-            [$pid,time(),time(),(string)$group,"$group,%","%,$group","%,$group,%"]
-        );
-        foreach ($rows as &$row) {
-            $row['date'] = date('d.m.Y',(int)$row['achieved']);
-        }
-        return $rows;
+        // A stale move must never publish a result. A failed insert must also roll back the move.
+        $criteria = ['player_id' => $uid, 'revision' => (int)$revision];
+        $this->db->transactional(function () use ($changes, $criteria, $conflict, $round): void {
+            if ($this->db->update('tx_blackjack_player', $changes, $criteria) !== 1) {
+                throw new DomainException($conflict);
+            }
+            if ($round !== null) {
+                $this->db->insert('tx_blackjack_round', $round);
+            }
+        });
     }
 }

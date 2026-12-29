@@ -1,0 +1,71 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="bj-panel bj-account">
+    <f:if condition="{loggedIn}">
+        <f:then>
+            <f:if condition="{allowed}">
+                <f:then>
+                    <span class="bj-kicker">Dein Spielprofil</span>
+                    <h3>Wie möchtest du heißen?</h3>
+                    <p>Dein Spielername erscheint mit deinen Ergebnissen in den öffentlichen Ranglisten. Wähle ein Pseudonym ohne persönliche Daten.</p>
+                    <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel">
+                        <label>Spielername
+                            <input class="form-control" name="alias" required minlength="3" maxlength="12" autocomplete="nickname" aria-describedby="bj-alias">
+                        </label>
+                        <small id="bj-alias">3–12 Zeichen aus A–Z, a–z, 0–9, _ oder -. Wir speichern den Namen in Kleinbuchstaben.</small>
+                        <button class="btn btn-primary" name="bjAction" value="profile">Profil anlegen und spielen</button>
+                    </f:form>
+                </f:then>
+                <f:else>
+                    <h3>Kein Zugang zum Tisch</h3>
+                    <p>Dein Konto gehört nicht zur Spielergruppe. Bitte wende dich für die Freischaltung an das Website-Team.</p>
+                </f:else>
+            </f:if>
+        </f:then>
+        <f:else>
+            <span class="bj-kicker">1.000 Startchips · Ohne Geldwert</span>
+            <h3>Am Tisch Platz nehmen</h3>
+            <p>Mit deinem Spielerkonto kannst du deine Partie jederzeit fortsetzen und dich in drei Ranglisten mit anderen messen.</p>
+            <f:if condition="{loginPid}">
+                <f:then>
+                    <f:link.page pageUid="{loginPid}" class="btn btn-primary">Zum Login</f:link.page>
+                </f:then>
+                <f:else><p>Melde dich über die Anmeldung auf dieser Seite mit deinem Spielerkonto an.</p></f:else>
+            </f:if>
+            <f:if condition="{registrationEnabled}">
+                <f:then><f:render section="Registration" arguments="{_all}" /></f:then>
+                <f:else><p class="bj-info">Neue Spielerkonten vergibt das Website-Team.</p></f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+</div>
+
+<f:section name="Registration">
+    <h4>Neu am Tisch?</h4>
+    <p>Fordere deinen persönlichen Code an. Er ist zehn Minuten gültig. Nutze anschließend deine E-Mail-Adresse als Benutzernamen.</p>
+    <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel">
+        <label>1. E-Mail-Adresse
+            <input class="form-control" name="email" type="email" autocomplete="email" required maxlength="80" value="{email}">
+        </label>
+        <button class="btn btn-primary" name="bjAction" value="send">Code anfordern</button>
+    </f:form>
+    <details {f:if(condition: email, then: 'open')}>
+        <summary>2. Code eingeben und Passwort festlegen</summary>
+        <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel">
+            <label>E-Mail-Adresse
+                <input class="form-control" name="email" type="email" autocomplete="username" required maxlength="80" value="{email}">
+            </label>
+            <label>Bestätigungscode
+                <input class="form-control" name="code" autocomplete="one-time-code" required maxlength="12" minlength="12">
+            </label>
+            <label>Passwort
+                <input class="form-control" name="password" type="password" minlength="15" maxlength="72" autocomplete="new-password" required aria-describedby="bj-password">
+            </label>
+            <small id="bj-password">Mindestens 15 Zeichen, höchstens 72 Byte.</small>
+            <label>Passwort wiederholen
+                <input class="form-control" name="repeat" type="password" minlength="15" maxlength="72" autocomplete="new-password" required>
+            </label>
+            <button class="btn btn-primary" name="bjAction" value="register">Konto erstellen</button>
+        </f:form>
+    </details>
+</f:section>
+</html>

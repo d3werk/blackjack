@@ -1,8 +1,6 @@
-plugin.tx_blackjack_table {
-    view.templateRootPaths.10 = EXT:blackjack/Resources/Private/Templates/
-    settings {
-        storagePid = {$blackjack.storagePid}
-        groupUid = {$blackjack.groupUid}
-        sender = {$blackjack.sender}
-    }
+# Beide Plugins nutzen denselben Fluid-Pfad. Konten und Berechtigungen
+# werden ausschließlich über die Site Settings konfiguriert.
+plugin.tx_blackjack.view {
+    templateRootPaths.10 = EXT:blackjack/Resources/Private/Templates/
+    partialRootPaths.10 = EXT:blackjack/Resources/Private/Partials/
 }

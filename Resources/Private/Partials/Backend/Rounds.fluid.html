@@ -1,0 +1,35 @@
+<f:if condition="{rows}">
+    <f:then>
+        <div class="table-fit">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Abgeschlossen</th><th scope="col">Spielname</th>
+                        <th scope="col">Einsatz</th><th scope="col">Saldo</th><th scope="col">Guthaben danach</th>
+                        <th scope="col">Gewonnen</th><th scope="col">Verloren</th><th scope="col">Unentschieden</th>
+                        <th scope="col">Blackjacks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{rows}" as="round">
+                        <tr>
+                            <td class="nowrap">{round.playedAt -> f:format.date(format: 'd.m.Y H:i:s')}</td>
+                            <th scope="row">{round.nickname}</th>
+                            <td>{round.stake}</td>
+                            <td>
+                                <f:if condition="{round.net} > 0">
+                                    <f:then><strong class="text-success">+{round.net}</strong></f:then>
+                                    <f:else><strong class="{f:if(condition: round.net, then: 'text-danger')}">{round.net}</strong></f:else>
+                                </f:if>
+                            </td>
+                            <td>{round.bank}</td>
+                            <td>{round.wins}</td><td>{round.losses}</td><td>{round.pushes}</td><td>{round.blackjacks}</td>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </div>
+        <p>Alle Beträge in Chips. Durch Teilen können in einer Runde mehrere Hände entstehen. Blackjacks zählen zu den gewonnenen Händen.</p>
+    </f:then>
+    <f:else><p class="alert alert-info">Bisher hat kein Mitglied eine Runde abgeschlossen. Gastspiele werden nicht gespeichert.</p></f:else>
+</f:if>

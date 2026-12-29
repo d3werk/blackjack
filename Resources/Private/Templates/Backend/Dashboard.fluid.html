@@ -1,0 +1,65 @@
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="m-0">Blackjack</h1>
+        <f:if condition="{sites}">
+            <form method="post" action="{urls.overview}" class="d-flex gap-2 align-items-center">
+                <label for="bj-site" class="mb-0">Website</label>
+                <select id="bj-site" name="site" class="form-select">
+                    <f:for each="{sites}" as="identifier">
+                        <f:if condition="{identifier} == {siteId}">
+                            <f:then><option selected value="{identifier}">{identifier}</option></f:then>
+                            <f:else><option value="{identifier}">{identifier}</option></f:else>
+                        </f:if>
+                    </f:for>
+                </select>
+                <button class="btn btn-default" type="submit">Anzeigen</button>
+            </form>
+        </f:if>
+    </div>
+
+    <f:if condition="{sites}">
+        <f:then>
+            <f:if condition="{setup.ready}">
+                <f:then>
+                    <nav class="nav nav-tabs mb-4" aria-label="Blackjack">
+                        <f:for each="{tabs}" key="key" as="label">
+                            <f:if condition="{tab} == {key}">
+                                <f:then><a class="nav-link active" aria-current="page" href="{urls.{key}}">{label}</a></f:then>
+                                <f:else><a class="nav-link" href="{urls.{key}}">{label}</a></f:else>
+                            </f:if>
+                        </f:for>
+                    </nav>
+                    <f:if condition="!{setup.registration} && {tab} != 'setup' && {setup.sender}">
+                        <p class="alert alert-warning">Die Selbstregistrierung ist wegen einer ungültigen Absenderadresse deaktiviert.
+                            <a class="alert-link" href="{urls.setup}">Einrichtung prüfen</a>
+                        </p>
+                    </f:if>
+                </f:then>
+                <f:else>
+                    <p class="alert alert-info">
+                        Auf dieser Website ist bisher nur der Gastmodus verfügbar. Sobald die Einrichtung abgeschlossen ist, erscheinen hier Spielerkonten, Spielrunden und Ranglisten.
+                    </p>
+                </f:else>
+            </f:if>
+            <f:switch expression="{tab}">
+                <f:case value="overview"><f:render partial="Backend/Overview" arguments="{_all}" /></f:case>
+                <f:case value="users"><f:render partial="Backend/Users" arguments="{_all}" /></f:case>
+                <f:case value="rounds">
+                    <h2>Spielrunden</h2>
+                    <p>{list.total} abgeschlossene Runden seit Beginn der Aufzeichnung. Die jüngste Runde steht oben.</p>
+                    <f:render partial="Backend/Rounds" arguments="{rows: list.rows}" />
+                    <f:render partial="Backend/Pagination" arguments="{list: list, url: urls.rounds}" />
+                </f:case>
+                <f:case value="rankings"><f:render partial="Backend/Rankings" arguments="{rankings: rankings}" /></f:case>
+                <f:case value="setup"><f:render partial="Backend/Setup" arguments="{_all}" /></f:case>
+            </f:switch>
+        </f:then>
+        <f:else>
+            <h2>Website anlegen</h2>
+            <p>Blackjack benötigt eine TYPO3-Website. Lege sie zuerst an und füge das Set <code>d3werk/blackjack</code> hinzu.</p>
+            <a class="btn btn-primary" href="{sitesUrl}">Zur Website-Konfiguration</a>
+        </f:else>
+    </f:if>
+</f:section>

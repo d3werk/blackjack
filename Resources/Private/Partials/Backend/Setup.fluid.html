@@ -1,0 +1,64 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2>Einrichtung für {siteId}</h2>
+    <div class="btn-group">
+        <a class="btn btn-default" href="{sitesUrl}">Website-Konfiguration</a>
+        <a class="btn btn-primary" href="{settingsUrl}">Einstellungen bearbeiten</a>
+    </div>
+</div>
+<div class="table-fit">
+    <table class="table table-striped">
+        <thead>
+            <tr><th scope="col">Prüfung</th><th scope="col">Status</th><th scope="col">Hinweis</th></tr>
+        </thead>
+        <tbody>
+            <f:for each="{setup.checks}" as="check">
+                <tr>
+                    <th scope="row">{check.label}</th>
+                    <td>
+                        <f:if condition="{check.ok}">
+                            <f:then><span class="badge badge-success">OK</span></f:then>
+                            <f:else><span class="badge badge-warning">Prüfen</span></f:else>
+                        </f:if>
+                    </td>
+                    <td>{check.message}</td>
+                </tr>
+            </f:for>
+        </tbody>
+    </table>
+</div>
+
+<f:if condition="{setup.validFolder}">
+    <details class="mb-3" {f:if(condition: setup.ready, else: 'open')}>
+        <summary>Aktive Gruppen in Ordner #{setup.storagePid}</summary>
+        <f:if condition="{groups}">
+            <f:then>
+                <ul>
+                    <f:for each="{groups}" as="group">
+                        <li>{group.title} · UID <strong>{group.uid}</strong>
+                            <f:if condition="{group.uid} == {setup.groupUid}"><span class="badge badge-success">Ausgewählt</span></f:if>
+                        </li>
+                    </f:for>
+                </ul>
+                <p>Wähle für die Selbstregistrierung nur eine eigene Gruppe ohne zusätzliche Zugriffsrechte.</p>
+            </f:then>
+            <f:else><p>Noch keine aktive Gruppe vorhanden. <a href="{recordsUrl}">Benutzerordner öffnen</a></p></f:else>
+        </f:if>
+    </details>
+</f:if>
+
+<h3>Vom Gastspiel zum Spielerkonto</h3>
+<ol>
+    <li class="mb-2">In der Website-Konfiguration das Set <code>d3werk/blackjack</code> hinzufügen und speichern.</li>
+    <li class="mb-2">Einen Benutzerordner und darin eine eigene, aktive Website-Benutzergruppe ohne zusätzliche Rechte anlegen.
+        <f:if condition="{recordsUrl}"><a href="{recordsUrl}">Zum Benutzerordner</a></f:if>
+    </li>
+    <li class="mb-2">In den Einstellungen die UID des Ordners unter <code>blackjack.storagePid</code>
+        und die UID der Gruppe unter <code>blackjack.groupUid</code> eintragen.</li>
+    <li class="mb-2">Für die Selbstregistrierung eine freigegebene Absenderadresse unter <code>blackjack.sender</code>
+        hinterlegen. Ein leeres Feld schaltet nur die Selbstregistrierung ab. Den Versand des Bestätigungscodes mit einem Testkonto prüfen.</li>
+    <li class="mb-2">Das Inhaltselement „Frontend-Login“ mit demselben Benutzerordner einrichten.
+        Bei einer eigenen Anmeldeseite deren UID unter <code>blackjack.loginPid</code> angeben.</li>
+    <li class="mb-2">Den Blackjack-Spieltisch auf einer öffentlichen Seite einfügen. Die Ranglisten lassen sich auch als eigenes Inhaltselement platzieren.</li>
+    <li>Den TYPO3-Cache leeren, Anmeldung und erste Runde testen und die Einträge hier prüfen.</li>
+</ol>
+<a class="btn btn-default" href="{urls.setup}">Erneut prüfen</a>

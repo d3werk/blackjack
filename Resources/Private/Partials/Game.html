@@ -1,0 +1,97 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="bj-table">
+    <div class="bj-felt">
+        <div class="bj-zone">
+            <div class="bj-score">Bank <strong>{game.dealer.value}</strong></div>
+            <f:render section="Cards" arguments="{hand: game.dealer, hidden: game.hidden}" />
+        </div>
+        <div class="bj-message" role="status" tabindex="-1">
+            <strong>{game.message}</strong>
+            <f:if condition="{game.stake}">
+                <f:then>
+                    <span>Gesamteinsatz {game.stake}<f:if condition="{game.insurance}"> · davon versichert {game.insurance}</f:if></span>
+                </f:then>
+                <f:else><span>Blackjack zahlt 3:2</span></f:else>
+            </f:if>
+        </div>
+        <div class="bj-hands">
+            <f:for each="{game.hands}" as="hand" iteration="i">
+                <div class="bj-zone {f:if(condition: hand.current, then: 'bj-current')}">
+                    <div class="bj-score">Hand {i.cycle} <strong>{hand.value}</strong> · {hand.bet} Chips</div>
+                    <f:render section="Cards" arguments="{hand: hand}" />
+                    <f:if condition="{hand.result}"><strong>{hand.result}</strong></f:if>
+                </div>
+            </f:for>
+            <f:if condition="!{game.hands}">
+                <div class="bj-zone">
+                    <div class="bj-score">Deine Hand</div>
+                    <f:render section="Cards" />
+                </div>
+            </f:if>
+        </div>
+    </div>
+    <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel" class="bj-actions">
+        <input type="hidden" name="revision" value="{revision}">
+        <f:if condition="{game.moves.deal}">
+            <label>Einsatz
+                <input class="form-control" name="bet" type="number" step="5" min="5" max="{game.limit}" value="5" required>
+            </label>
+            <div class="bj-chips" hidden>
+                <f:for each="{chips}" as="chip">
+                    <button type="button" class="bj-chip" data-chip="{chip}" aria-label="{chip} Chips hinzufügen">+{chip}</button>
+                </f:for>
+                <button class="bj-clear" type="button" data-clear="1" aria-label="Einsatz löschen">×</button>
+            </div>
+            <button class="btn bj-primary" name="bjAction" value="deal">Austeilen</button>
+        </f:if>
+        <f:if condition="{game.moves.hit}"><button class="btn bj-primary" name="bjAction" value="hit">Karte <kbd>H</kbd></button></f:if>
+        <f:if condition="{game.moves.stand}"><button class="btn" name="bjAction" value="stand">Halten <kbd>S</kbd></button></f:if>
+        <f:if condition="{game.moves.double}"><button class="btn" name="bjAction" value="double">Verdoppeln <kbd>D</kbd></button></f:if>
+        <f:if condition="{game.moves.split}"><button class="btn" name="bjAction" value="split">Teilen <kbd>P</kbd></button></f:if>
+        <f:if condition="{game.moves.surrender}"><button class="btn" name="bjAction" value="surrender">Aufgeben</button></f:if>
+        <f:if condition="{game.moves.insure}">
+            <button class="btn bj-primary" name="bjAction" value="insure">Versichern</button>
+            <button class="btn" name="bjAction" value="decline">Ablehnen</button>
+        </f:if>
+        <f:if condition="{game.moves.next}"><button class="btn bj-primary" name="bjAction" value="next">Nächste Runde</button></f:if>
+        <f:if condition="{game.moves.reset} && !{game.moves.deal} && !{game.moves.next}">
+            <button class="btn bj-primary" name="bjAction" value="reset">Serie neu starten</button>
+        </f:if>
+    </f:form>
+</div>
+<div class="bj-series">
+    <h3>Deine Serie</h3>
+    <dl>
+        <div><dt>Siege</dt><dd>{game.win}</dd></div>
+        <div><dt>Niederlagen</dt><dd>{game.loss}</dd></div>
+        <div><dt>Remis</dt><dd>{game.push}</dd></div>
+        <div><dt>Blackjacks</dt><dd>{game.blackjacks}</dd></div>
+    </dl>
+    <f:if condition="{game.moves.reset} && ({game.moves.deal} || {game.moves.next})">
+        <details>
+            <summary>Serie neu starten</summary>
+            <p>Deine aktuelle Statistik wird zurückgesetzt und du beginnst wieder mit 1.000 Chips.<f:if condition="!{demo}"> Deine Ranglistenwerte bleiben erhalten.</f:if></p>
+            <f:form method="post" requestToken="{token}" actionUri="{f:uri.page()}#spiel" class="bj-reset">
+                <input type="hidden" name="revision" value="{revision}">
+                <button class="btn btn-outline-danger" name="bjAction" value="reset">Neustart bestätigen</button>
+            </f:form>
+        </details>
+    </f:if>
+</div>
+
+<f:section name="Cards">
+    <div class="bj-cards">
+        <f:for each="{hand.cards}" as="card">
+            <span class="bj-card {f:if(condition: card.red, then: 'bj-red')}">
+                <b>{card.rank}</b><span>{card.suit}</span><b aria-hidden="true">{card.rank}</b>
+            </span>
+        </f:for>
+        <f:if condition="{hidden}">
+            <span class="bj-card bj-back" role="img" aria-label="Verdeckte Karte">♠</span>
+        </f:if>
+        <f:if condition="!{hand.cards}">
+            <span class="bj-slot" aria-hidden="true">♠</span><span class="bj-slot" aria-hidden="true">♦</span>
+        </f:if>
+    </div>
+</f:section>
+</html>

@@ -1,0 +1,39 @@
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <sheetTitle>Ranglisten</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.metric>
+                        <label>Welche Top 10 soll angezeigt werden?</label>
+                        <description>Öffentlich sichtbar sind nur Pseudonyme und Ergebnisse aktiver Mitglieder der Spielergruppe.</description>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default>all</default>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <label>Alle drei Ranglisten</label>
+                                    <value>all</value>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <label>Chiprekorde</label>
+                                    <value>best</value>
+                                </numIndex>
+                                <numIndex index="2" type="array">
+                                    <label>Gewonnene Hände</label>
+                                    <value>wins</value>
+                                </numIndex>
+                                <numIndex index="3" type="array">
+                                    <label>Gewonnene Blackjacks</label>
+                                    <value>blackjacks</value>
+                                </numIndex>
+                            </items>
+                        </config>
+                    </settings.metric>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

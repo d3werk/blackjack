@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="bj-boards">
+    <f:if condition="!{metric} || {metric} == 'all' || {metric} == 'best'">
+        <f:render section="Board" arguments="{rows: rankings.best, label: 'Chiprekorde', description: 'Höchstes Guthaben nach einer Runde', name: name, expanded: 1}" />
+    </f:if>
+    <f:if condition="!{metric} || {metric} == 'all' || {metric} == 'wins'">
+        <f:render section="Board" arguments="{rows: rankings.wins, label: 'Siege', description: 'Gewonnene Hände insgesamt', name: name, expanded: standalone}" />
+    </f:if>
+    <f:if condition="!{metric} || {metric} == 'all' || {metric} == 'blackjacks'">
+        <f:render section="Board" arguments="{rows: rankings.blackjacks, label: 'Blackjacks', description: 'Siege mit einem natürlichen Blackjack', name: name, expanded: standalone}" />
+    </f:if>
+</div>
+<f:section name="Board">
+    <details class="bj-board" {f:if(condition: expanded, then: 'open')}>
+        <summary>{label}</summary>
+        <p>{description}</p>
+        <f:if condition="{rows}">
+            <f:then>
+                <ol aria-label="{label}">
+                    <f:for each="{rows}" as="entry">
+                        <li class="{f:if(condition: '{entry.nickname} === {name}', then: 'bj-me')}">
+                            <span class="bj-rank">{entry.rank}</span>
+                            <span>{entry.nickname}<f:if condition="{entry.nickname} === {name}"><small> (du)</small></f:if></span>
+                            <strong><f:format.number decimals="0" thousandsSeparator=".">{entry.score}</f:format.number></strong>
+                        </li>
+                    </f:for>
+                </ol>
+            </f:then>
+            <f:else><p class="bj-empty">Noch keine Einträge</p></f:else>
+        </f:if>
+    </details>
+</f:section>
+</html>

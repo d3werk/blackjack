@@ -1,5 +1,7 @@
 name: d3werk/blackjack
-label: 'AHD – Blackjack'
+label: 'Blackjack – Spieltisch und Ranglisten'
 dependencies:
-  - d3werk/ahd
+  - bootstrap-package/full
   - typo3/felogin
+optionalDependencies:
+  - d3werk/ahd

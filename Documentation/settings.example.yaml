@@ -2,7 +2,8 @@
 blackjack:
   storagePid: 42
   groupUid: 7
-  sender: 'spiele@example.org'
+  loginPid: 0
+  sender: ''  # Optional. Für Selbstregistrierung eine freigegebene Absenderadresse eintragen.
 felogin:
   pid: '42'
   showForgotPassword: true

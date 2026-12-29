@@ -1,8 +1,8 @@
 {
   "name": "d3werk/blackjack",
-  "description": "Blackjack für das AHD Sitepackage mit TYPO3 Frontend-Benutzern",
+  "description": "Blackjack mit Spieltisch, Ranglisten und Backend-Auswertung für TYPO3 und Bootstrap Package",
   "type": "typo3-cms-extension",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "GPL-2.0-or-later",
   "require": {
     "php": "^8.2",
@@ -14,10 +14,21 @@
     "typo3/cms-fluid": "^14.3",
     "typo3/cms-felogin": "^14.3",
     "bk2k/bootstrap-package": "^16.0",
-    "d3werk/ahd": "^1.0",
     "doctrine/dbal": "^4.0",
-    "symfony/mime": "^7.0 || ^8.0"
+    "symfony/mime": "^7.0 || ^8.0",
+    "typo3/cms-backend": "^14.3"
   },
-  "autoload": {"psr-4": {"D3werk\\Blackjack\\": "Classes/"}},
-  "extra": {"typo3/cms": {"extension-key": "blackjack"}}
+  "autoload": {
+    "psr-4": {
+      "D3werk\\Blackjack\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "blackjack"
+    }
+  },
+  "suggest": {
+    "d3werk/ahd": "Optionales AHD-Sitepackage für bestehende Websites"
+  }
 }
